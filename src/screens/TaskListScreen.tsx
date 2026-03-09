@@ -19,13 +19,10 @@ if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental
 }
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Task } from '../types';
 import { TaskItem } from '../components/TaskItem';
-import { VoiceFAB } from '../components/VoiceFAB';
 import { loadTasks, saveTasks } from '../services/storage';
 import { useTheme } from '../context/ThemeContext';
-import { OPENAI_API_KEY } from '../config/apiConfig';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 interface TaskListScreenProps {
@@ -97,17 +94,7 @@ export const TaskListScreen: React.FC<TaskListScreenProps> = ({ navigation }) =>
     navigation.navigate('AddTask');
   };
 
-  const handleVoiceTasksParsed = async (parsedTasks: Omit<Task, 'id' | 'createdAt' | 'completed'>[]) => {
-    const newTasks: Task[] = parsedTasks.map(task => ({
-      ...task,
-      id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
-      completed: false,
-      createdAt: Date.now(),
-    }));
 
-    const updatedTasks = [...tasks, ...newTasks];
-    await handleSaveTasks(updatedTasks);
-  };
 
   const filteredTasks = tasks.filter(task => {
     const matchesSearch = task.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -147,15 +134,15 @@ export const TaskListScreen: React.FC<TaskListScreenProps> = ({ navigation }) =>
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
       <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
         <View style={styles.headerLeft}>
-          <Text style={[styles.headerTitle, { color: colors.text }]}>My Tasks</Text>
-          <TouchableOpacity 
-            style={[styles.themeToggle, { backgroundColor: colors.inputBackground }]} 
+          <Text style={[styles.headerTitle, { color: colors.text }]}>Task Tracker</Text>
+          <TouchableOpacity
+            style={[styles.themeToggle, { backgroundColor: colors.inputBackground }]}
             onPress={toggleTheme}
           >
-            <MaterialCommunityIcons 
-              name={isDark ? 'weather-sunny' : 'moon-waning-crescent'} 
-              size={24} 
-              color={colors.text} 
+            <MaterialCommunityIcons
+              name={isDark ? 'weather-sunny' : 'moon-waning-crescent'}
+              size={24}
+              color={colors.text}
             />
           </TouchableOpacity>
         </View>
@@ -221,7 +208,7 @@ export const TaskListScreen: React.FC<TaskListScreenProps> = ({ navigation }) =>
         />
       )}
 
-      <VoiceFAB onTasksParsed={handleVoiceTasksParsed} apiKey={OPENAI_API_KEY} />
+
     </SafeAreaView>
   );
 };

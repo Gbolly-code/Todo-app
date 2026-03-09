@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Task } from '../types';
 
-const STORAGE_KEY = '@todo_tasks';
+const STORAGE_KEY = '@task_tracker_tasks';
 
 export const saveTasks = async (tasks: Task[]): Promise<void> => {
   try {

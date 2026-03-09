@@ -22,7 +22,7 @@ describe('storageService', () => {
     it('should call AsyncStorage.setItem with the correct key and data', async () => {
       await saveTasks(mockTasks);
       expect(AsyncStorage.setItem).toHaveBeenCalledWith(
-        '@todo_tasks',
+        '@task_tracker_tasks',
         JSON.stringify(mockTasks)
       );
     });
@@ -30,12 +30,12 @@ describe('storageService', () => {
     it('should throw an error if AsyncStorage fails', async () => {
       const error = new Error('Storage failed');
       (AsyncStorage.setItem as jest.Mock).mockRejectedValueOnce(error);
-      
+
       // Spy on console.error to prevent it from cluttering the test output
       const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
-      
+
       await expect(saveTasks(mockTasks)).rejects.toThrow(error);
-      
+
       consoleSpy.mockRestore();
     });
   });
@@ -56,11 +56,11 @@ describe('storageService', () => {
     it('should return an empty array and log error if JSON parsing fails', async () => {
       (AsyncStorage.getItem as jest.Mock).mockResolvedValueOnce('invalid-json');
       const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
-      
+
       const result = await loadTasks();
       expect(result).toEqual([]);
       expect(consoleSpy).toHaveBeenCalled();
-      
+
       consoleSpy.mockRestore();
     });
   });

@@ -9,7 +9,6 @@ export default function App() {
   useEffect(() => {
     if (__DEV__) {
       console.log('--- APP STARTUP ---');
-      console.log('API Key configured:', !!process.env.EXPO_PUBLIC_OPENAI_API_KEY);
     }
   }, []);
 
